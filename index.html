@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase | Home</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div id="navbar-container"></div>
+
+  <!-- Hero Section -->
+  <section class="container">
+    <div class="hero-left">
+      <h2 class="head2">Your Style, Your Way</h2>
+      <h1 class="head1">Shop Smarter & Brighter Every Day</h1>
+      <p>Experience the next generation of online shopping. Explore trendy, high-quality fashion for everyone, anytime, anywhere.</p>
+      <div class="buttons">
+        <button class="start">Shop Now</button>
+        <button class="tour">View Collection</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="./img/background.png" alt="E-commerce banner" />
+    </div>
+  </section>
+
+  <!-- Product Section -->
+  <section>
+    <div class="banner-container">
+      <div class="banner">
+        <h1>✨ Popular Products ✨</h1>
+      </div>
+    </div>
+
+    <div class="card-container">
+      <div class="card1">
+        <img src="./img/background.png" alt="Product 1" />
+        <h2>Adidas Running Shoes</h2>
+        <div class="rating">★★★★☆</div>
+        <div class="price"><span>$99</span></div>
+        <button class="buy-btn" onclick="openModal('Adidas Running Shoes', './img/background.jpg', '$99')">Buy Now</button>
+      </div>
+
+      <div class="card1">
+        <img src="./img/background.png" alt="Product 2" />
+        <h2>Classic Denim Jacket</h2>
+        <div class="rating">★★★☆☆</div>
+        <div class="price"><span>$75</span></div>
+        <button class="buy-btn" onclick="openModal('Classic Denim Jacket', './img/background.jpg', '$75')">Buy Now</button>
+      </div>
+
+      <div class="card1">
+        <img src="./img/background.png" alt="Product 3" />
+        <h2>Luxury Smart Watch</h2>
+        <div class="rating">★★★★★</div>
+        <div class="price"><span>$149</span></div>
+        <button class="buy-btn" onclick="openModal('Luxury Smart Watch', './img/background.jpg', '$149')">Buy Now</button>
+      </div>
+       <div class="card1">
+        <img src="./img/background.png" alt="Product 3" />
+        <h2>Luxury Smart Watch</h2>
+        <div class="rating">★★★★★</div>
+        <div class="price"><span>$149</span></div>
+        <button class="buy-btn" onclick="openModal('Luxury Smart Watch', './img/background.jpg', '$149')">Buy Now</button>
+      </div>
+       <div class="card1">
+        <img src="./img/background.png" alt="Product 3" />
+        <h2>Luxury Smart Watch</h2>
+        <div class="rating">★★★★★</div>
+        <div class="price"><span>$149</span></div>
+        <button class="buy-btn" onclick="openModal('Luxury Smart Watch', './img/background.jpg', '$149')">Buy Now</button>
+      </div>
+       <div class="card1">
+        <img src="./img/background.png" alt="Product 3" />
+        <h2>Luxury Smart Watch</h2>
+        <div class="rating">★★★★★</div>
+        <div class="price"><span>$149</span></div>
+        <button class="buy-btn" onclick="openModal('Luxury Smart Watch', './img/background.jpg', '$149')">Buy Now</button>
+      </div>
+       <div class="card1">
+        <img src="./img/background.png" alt="Product 3" />
+        <h2>Luxury Smart Watch</h2>
+        <div class="rating">★★★★★</div>
+        <div class="price"><span>$149</span></div>
+        <button class="buy-btn" onclick="openModal('Luxury Smart Watch', './img/background.jpg', '$149')">Buy Now</button>
+      </div>
+       <div class="card1">
+        <img src="./img/background.png" alt="Product 3" />
+        <h2>Luxury Smart Watch</h2>
+        <div class="rating">★★★★★</div>
+        <div class="price"><span>$149</span></div>
+        <button class="buy-btn" onclick="openModal('Luxury Smart Watch', './img/background.jpg', '$149')">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="productModal" class="modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <div class="modal-content" id="modalContent">
+      <img src="" alt="Product Image" id="modalImg" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalPrice"></p>
+      <p>High-quality product with great design and comfort. Add it to your cart to enjoy a premium experience.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    // Dynamically load navbar
+    const navbarPath = window.location.pathname.includes("/men/") ? "../navbar.html" : "navbar.html";
+    fetch(navbarPath)
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+      })
+      .catch(err => console.error("Navbar failed to load:", err));
+
+    // Modal logic
+    function openModal(title, imgSrc, price) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalImg").src = imgSrc;
+      document.getElementById("modalPrice").textContent = price;
+      document.getElementById("productModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").style.display = "none";
+    }
+
+    window.onclick = function (event) {
+      if (event.target === document.getElementById("productModal")) {
+        closeModal();
+      }
+    };
+  </script>
+</body>
+</html>

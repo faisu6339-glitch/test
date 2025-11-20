@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase | Kids</title>
+  <link rel="stylesheet" href="../index.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <!-- Banner -->
+  <section class="banner-container">
+    <div class="banner">
+      <h1>🧒 Kids Collection</h1>
+    </div>
+  </section>
+
+  <!-- Product Section -->
+  <section class="product-section">
+    <div class="card-container" id="productContainer"></div>
+  </section>
+
+  <!-- Modal -->
+  <div id="productModal" class="modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <div class="modal-content" id="modalContent">
+      <img src="" alt="Product Image" id="modalImg">
+      <h2 id="modalTitle"></h2>
+      <p id="modalPrice"></p>
+      <p>High-quality kids wear for comfort and fun!</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Load navbar -->
+  <script>
+    fetch("../navbar.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("navbar-container").innerHTML = data)
+      .catch(err => console.error("Navbar failed to load:", err));
+  </script>
+
+  <!-- Load products.js -->
+  <script src="../scripts/products.js"></script>
+
+  <!-- Render kids products -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => renderProducts("kids"));
+  </script>
+</body>
+</html>

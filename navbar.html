@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+<div class="navbar">
+  <div class="nav-left">
+    <div class="logo">ShopEase</div>
+    <span class="menu-icon">☰</span>
+
+  </div>
+
+  <nav>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../men/index.html">Men</a></li>
+      <li><a href="../women/index.html">Women</a></li>
+      <li><a href="../kids/index.html">Kids</a></li>
+      <li><a href="#">Cart</a></li>
+      <li class="mobile-login"><button>Login</button></li>
+    </ul>
+  </nav>
+
+  <div class="button desktop-login">
+    <button>Login</button>
+  </div>
+</div>
+
+<style>
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, #7b2ff7, #f107a3);
+    color: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: white;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .nav-links a:hover {
+    color: #ffe082;
+    transform: translateY(-2px);
+  }
+
+  .button button {
+    padding: 8px 18px;
+    background: #ffe082;
+    color: #6a00f4;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .button button:hover {
+    background: #ffca28;
+    transform: scale(1.05);
+  }
+
+  .menu-icon {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+  }
+
+  /* Hide mobile login on desktop */
+  .mobile-login {
+    display: none;
+  }
+
+  /* ------------------ RESPONSIVE ------------------ */
+  @media (max-width: 768px) {
+    .nav-links {
+      position: absolute;
+      top: 70px;
+      right: 0;
+      width: 200px;
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      flex-direction: column;
+      gap: 0;
+      display: none;
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+
+    .nav-links li {
+      padding: 12px 20px;
+    }
+
+    .nav-links a {
+      font-size: 1rem;
+    }
+
+    .menu-icon {
+      display: block;
+    }
+
+    /* Show mobile login, hide desktop button */
+    .desktop-login {
+      display: none;
+    }
+
+    .mobile-login {
+      display: block;
+      text-align: center;
+    }
+
+    .mobile-login button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 0;
+      background: #ffe082;
+      color: #6a00f4;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .mobile-login button:hover {
+      background: #ffca28;
+    }
+  }
+</style>
+<script>
+fetch("navbar.html")
+  .then(res => res.text())
+  .then(data => {
+    const navbar = document.getElementById("navbar-container");
+    navbar.innerHTML = data;
+
+    // Attach click event dynamically
+    const menuIcon = navbar.querySelector(".menu-icon");
+    menuIcon.addEventListener("click", () => {
+      const navLinks = navbar.querySelector("#navLinks");
+      navLinks.classList.toggle("show");
+    });
+
+    // Close mobile menu on click
+    navbar.querySelectorAll(".nav-links a, .nav-links button").forEach(item => {
+      item.addEventListener("click", () => {
+        const navLinks = navbar.querySelector("#navLinks");
+        if (navLinks.classList.contains("show")) navLinks.classList.remove("show");
+      });
+    });
+  })
+  .catch(err => console.error("Navbar failed to load:", err));
+
+</script>
+
+</body>
+</html>

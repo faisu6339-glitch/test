@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase | Men</title>
+  <link rel="stylesheet" href="../index.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <!-- Banner -->
+  <section class="banner-container">
+    <div class="banner">
+      <h1>🧍‍♂️ Men's Collection</h1>
+    </div>
+  </section>
+
+  <!-- Product Section -->
+  <section class="product-section">
+    <div class="card-container" id="productContainer"></div>
+  </section>
+
+  <!-- Modal -->
+  <div id="productModal" class="modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <div class="modal-content" id="modalContent">
+      <img src="" alt="Product Image" id="modalImg">
+      <h2 id="modalTitle"></h2>
+      <p id="modalPrice"></p>
+      <p>High-quality men’s wear for a stylish and confident look.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Load navbar first -->
+  <script>
+    fetch("../navbar.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("navbar-container").innerHTML = data)
+      .catch(err => console.error("Navbar failed to load:", err));
+  </script>
+
+  <!-- Load products.js first -->
+  <script src="../scripts/products.js"></script>
+
+  <!-- Render men products after products.js is loaded -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => renderProducts("men"));
+  </script>
+</body>
+</html>
